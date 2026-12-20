@@ -1,298 +1,259 @@
-<div align="center">
-  <p>
-    <a href="https://www.ultralytics.com/vlm?utm_source=github&utm_medium=referral&utm_campaign=vlm-launch&utm_content=banner" target="_blank">
-      <img width="100%" src="https://raw.githubusercontent.com/ultralytics/assets/main/yolov8/banner-yolov8.png" alt="Ultralytics VLM banner"></a>
-  </p>
+# RoadPulse
 
-[中文](https://docs.ultralytics.com/zh) | [한국어](https://docs.ultralytics.com/ko) | [日本語](https://docs.ultralytics.com/ja) | [Русский](https://docs.ultralytics.com/ru) | [Deutsch](https://docs.ultralytics.com/de) | [Français](https://docs.ultralytics.com/fr) | [Español](https://docs.ultralytics.com/es) | [Português](https://docs.ultralytics.com/pt) | [Italiano](https://docs.ultralytics.com/it) | [Türkçe](https://docs.ultralytics.com/tr) | [Tiếng Việt](https://docs.ultralytics.com/vi) | [العربية](https://docs.ultralytics.com/ar) <br>
+**基于 Ultralytics YOLO 的视频车辆分向计数与流量统计系统**
 
-<div>
-    <a href="https://github.com/ultralytics/ultralytics/actions/workflows/ci.yml"><img src="https://github.com/ultralytics/ultralytics/actions/workflows/ci.yml/badge.svg" alt="Ultralytics CI"></a>
-    <a href="https://clickpy.clickhouse.com/dashboard/ultralytics"><img src="https://static.pepy.tech/badge/ultralytics" alt="Ultralytics Downloads"></a>
-    <a href="https://discord.com/invite/ultralytics"><img alt="Ultralytics Discord" src="https://img.shields.io/discord/1089800235347353640?logo=discord&logoColor=white&label=Discord&color=blue"></a>
-    <a href="https://community.ultralytics.com"><img alt="Ultralytics Forums" src="https://img.shields.io/discourse/users?server=https%3A%2F%2Fcommunity.ultralytics.com&logo=discourse&label=Forums&color=blue"></a>
-    <a href="https://www.reddit.com/r/ultralytics/"><img alt="Ultralytics Reddit" src="https://img.shields.io/reddit/subreddit-subscribers/ultralytics?style=flat&logo=reddit&logoColor=white&label=Reddit&color=blue"></a>
-    <br>
-    <a href="https://console.paperspace.com/github/ultralytics/ultralytics"><img src="https://assets.paperspace.io/img/gradient-badge.svg" alt="Run Ultralytics on Gradient"></a>
-    <a href="https://colab.research.google.com/github/ultralytics/ultralytics/blob/main/examples/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Ultralytics In Colab"></a>
-    <a href="https://www.kaggle.com/models/ultralytics/yolo26"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open Ultralytics In Kaggle"></a>
-    <a href="https://mybinder.org/v2/gh/ultralytics/ultralytics/HEAD?labpath=examples%2Ftutorial.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Open Ultralytics In Binder"></a>
-</div>
-</div>
-<br>
+计算机视觉课程实践项目 · v0.1.0 · [GitHub 仓库](https://github.com/changchujun/RoadPulse-Ultralytics-YOLO-)
 
-<div align="center">
-  <a href="https://trendshift.io/repositories/1556?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-1556" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/1556" alt="ultralytics%2Fultralytics | Trendshift" width="250" height="55"/></a>
-</div>
-<br>
+![RoadPulse 在真实浏览器中的运行结果：4 次过线事件，向下 2、向上 2、跟踪轨迹 ID 4](docs/images/app_results.png)
 
-[Ultralytics](https://www.ultralytics.com) creates cutting-edge, state-of-the-art (SOTA) [YOLO models](https://www.ultralytics.com/yolo) built on years of foundational research in computer vision and AI. Constantly updated for performance and flexibility, our models are **fast**, **accurate**, and **easy to use**. They excel at [object detection](https://docs.ultralytics.com/tasks/detect), [instance segmentation](https://docs.ultralytics.com/tasks/segment), [semantic segmentation](https://docs.ultralytics.com/tasks/semantic), [depth estimation](https://docs.ultralytics.com/tasks/depth), [image classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented object detection](https://docs.ultralytics.com/tasks/obb) tasks, and can [track](https://docs.ultralytics.com/modes/track) detected objects across video frames.
+RoadPulse 以开源项目 [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) `v8.4.250` 的完整源码为基线，在模型检测与多目标跟踪之上**自主设计并实现了一个应用层**：读取交通视频和场景 JSON，逐帧定位车辆锚点，按自定义监测区域过滤，判断车辆相对有向计数线的越线方向，去重计数并输出标注视频、逐事件日志和可追溯报表。它不是只运行上游示例程序，也不是对 Ultralytics 的官方发行版。
 
-Find detailed documentation in the [Ultralytics Docs](https://docs.ultralytics.com). Get support via [GitHub Issues](https://github.com/ultralytics/ultralytics/issues/new/choose). Join discussions on [Discord](https://discord.com/invite/ultralytics), [Reddit](https://www.reddit.com/r/ultralytics/), and the [Ultralytics Community Forums](https://community.ultralytics.com)!
+> 本项目为非官方课程作品，与 Ultralytics、Intel 均无隶属或背书关系。许可证与素材署名见[第三方声明](THIRD_PARTY_NOTICES.md)及[样例来源](sample_data/PROVENANCE.md)。
 
-Request an Enterprise License for commercial use at [Ultralytics Licensing](https://www.ultralytics.com/license).
+## 提交物导航
 
-<a href="https://platform.ultralytics.com/ultralytics/yolo26" target="_blank">
-  <img width="100%" src="https://raw.githubusercontent.com/ultralytics/assets/58d157eb23a8b0e12a5935a401e595f64be84f84/yolo/performance-comparison.png" alt="YOLO26 accuracy vs RTX PRO 6000 latency">
-</a>
+| 提交项 | 位置 |
+| --- | --- |
+| GitHub 项目地址 | <https://github.com/changchujun/RoadPulse-Ultralytics-YOLO-> |
+| 可运行代码 | 本仓库；核心应用在 [`roadpulse/`](roadpulse)，界面入口为 [`app.py`](app.py) |
+| 运行演示 | [`demo/RoadPulse_运行演示.mp4`](demo/RoadPulse_运行演示.mp4)（约 2 分钟，1920×1080，含真实界面截图、完整标注视频、烧录字幕与合成旁白） |
+| 真实运行输出 | [`demo/demo_run/annotated.mp4`](demo/demo_run/annotated.mp4)、[`events.csv`](demo/demo_run/events.csv)、[`summary.csv`](demo/demo_run/summary.csv)、[`summary.json`](demo/demo_run/summary.json) |
+| 实验报告 | [`report/RoadPulse_实验报告.docx`](report/RoadPulse_实验报告.docx)（可编辑 Word）与[同名 PDF](report/RoadPulse_实验报告.pdf) |
+| 快速复现 | 见下文“快速开始”和“命令行运行” |
 
-<div align="center">
-  <a href="https://github.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-github.png" width="2%" alt="Ultralytics GitHub"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.linkedin.com/company/ultralytics/"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-linkedin.png" width="2%" alt="Ultralytics LinkedIn"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://twitter.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-twitter.png" width="2%" alt="Ultralytics Twitter"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.youtube.com/ultralytics?sub_confirmation=1"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-youtube.png" width="2%" alt="Ultralytics YouTube"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.tiktok.com/@ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-tiktok.png" width="2%" alt="Ultralytics TikTok"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://ultralytics.com/bilibili"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-bilibili.png" width="2%" alt="Ultralytics BiliBili"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://discord.com/invite/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-discord.png" width="2%" alt="Ultralytics Discord"></a>
-</div>
+## 功能亮点
 
-## 📄 Documentation
+- **自定义场景**：在一个 JSON 中定义多个归一化 ROI 多边形、多条有向计数线、正反方向名称、车辆类别和锚点方式。界面可实时预览区域与计数线。
+- **方向感知计数**：根据前后两帧锚点与有向直线的符号侧变化判断越线；箭头指向正向。水平从左到右的线，轨迹从上方穿到下方为正方向（画面 y 轴向下）。
+- **可解释的去重**：事件主键为 `(line_id, track_id, direction)`，同一条轨迹同一条线同方向只计一次；反向返回可单独计数；缺测超过阈值时重置历史以免跨大间隔误连。多线分别统计，不把跨线合计误称为“唯一车辆数”。
+- **完整产物**：输出带检测框、置信度、跟踪 ID、锚点、ROI、计数线和实时统计侧栏的 H.264 标注视频；同时导出逐事件 CSV、长表汇总 CSV、带版本/参数/文件 SHA-256 的 JSON 报告。
+- **可操作界面**：中文 Streamlit 应用支持内置样例或上传视频、置信度/IoU/推理尺寸/跟踪器调节、配置 JSON 编辑、进度显示、结果卡片、车型×方向和 5 秒时间分布图、事件明细表与一键下载。
+- **可验证工程**：26 个自动化测试覆盖几何、方向、去重、ROI、多线、缺帧、配置校验和导出；命令行与应用均完成真实视频运行验证。
 
-See below for quickstart installation and usage examples. For comprehensive guidance on training, validation, prediction, and deployment, refer to our full [Ultralytics Docs](https://docs.ultralytics.com).
+### 相对上游示例，新增了什么
 
-<details open>
-<summary>Install</summary>
+上游项目提供 YOLO 检测/跟踪框架，并在 `ultralytics/solutions/object_counter.py` 提供单区域的 IN/OUT 计数示例。RoadPulse **没有修改上游模型与训练代码**，而是针对“多断面、自定义方向、可导出、可复现”的课程任务，自主实现了下表能力：
 
-Install the `ultralytics` package, including all [requirements](https://github.com/ultralytics/ultralytics/blob/main/pyproject.toml), in a [**Python>=3.8**](https://www.python.org/) environment with [**PyTorch>=1.8**](https://pytorch.org/get-started/locally/).
+| 能力 | 上游基线 | RoadPulse 新增应用层 |
+| --- | --- | --- |
+| 车辆检测、跟踪 ID | YOLO26 检测、ByteTrack | 直接复用，不声称自研 |
+| 计数断面 | ObjectCounter 单组区域/线性区域，`counted_ids` 按轨迹去重 | 多条有向线独立统计；`(line, track, direction)` 去重，支持反向返回事件 |
+| 区域过滤 | 对计数区域本身做进入/离开判断 | ROI 与计数线解耦，按轨迹线段与线的交点是否在关联 ROI 内过滤 |
+| 输出 | 屏幕计数与 `SolutionResults` | H.264 标注视频独立统计侧栏、事件日志 CSV、汇总 CSV、版本化 JSON |
+| 交互 | 上游示例/命令 | 自研中文 Streamlit 应用、JSON 场景预览、参数调节、图表、事件表与下载 |
+| 工程保障 | 上游测试体系 | RoadPulse 几何/计数/导出的 26 个自动化测试与真实样例实验 |
 
-[![PyPI - Version](https://img.shields.io/pypi/v/ultralytics?logo=pypi&logoColor=white)](https://pypi.org/project/ultralytics/) [![Ultralytics Downloads](https://static.pepy.tech/badge/ultralytics)](https://clickpy.clickhouse.com/dashboard/ultralytics) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/ultralytics?logo=python&logoColor=gold)](https://pypi.org/project/ultralytics/)
+详见实验报告第 2、3、5 节。
 
-```bash
-pip install ultralytics
+## 演示与结果
+
+演示视频：[`demo/RoadPulse_运行演示.mp4`](demo/RoadPulse_运行演示.mp4)（1 分 59.6 秒，1920×1080，H.264/AAC）。它由真实浏览器操作截图（应用首页 → 点击开始分析 → 进度 → 结果）与 RoadPulse 真实输出的完整标注视频合成，烧录字幕说明每一步在做什么；普通话旁白由 Windows 本地语音合成（Microsoft Huihui）生成，不是真人录音。另附[旁白 SRT](demo/RoadPulse_运行演示_旁白.srt)与[字幕与旁白稿](demo/字幕与旁白稿.md)。
+
+主样例是 Intel IoT DevKit Sample Videos 的 CC BY 4.0 俯拍道路视频 `car-detection.mp4`：768×432、12.5 FPS、377 帧、30.16 秒。默认配置在画面中央 `y=0.5` 设置一条从左到右的计数线，从上方驶向下方记为“向下”（正向），反之记为“向上”（反向）。
+
+![标注视频真实帧：第 198 帧两辆车分别向下、向上穿过计数线，实时面板显示向下 1、向上 2，累计 3](docs/images/annotated_16s.png)
+
+**默认配置最终结果：4 次过线事件，向下 2、向上 2，车型均为汽车；4 条轨迹各自只计一次。** 逐帧人工核对为同一结论。
+
+| 事件序号 | 视频时间（秒） | 帧序号 | 轨迹 ID | 车型（COCO） | 计数线 | 方向 |
+| ---: | ---: | ---: | ---: | --- | --- | --- |
+| 1 | 7.04 | 88 | 4 | car | L1 中心断面 | 向上（负向） |
+| 2 | 15.84 | 198 | 6 | car | L1 中心断面 | 向下（正向） |
+| 3 | 17.68 | 221 | 10 | car | L1 中心断面 | 向上（负向） |
+| 4 | 26.16 | 327 | 16 | car | L1 中心断面 | 向下（正向） |
+
+真实的 `summary.json`、`events.csv` 与 `summary.csv` 均在 [`demo/demo_run/`](demo/demo_run)，报告记录了完整实验设置、对照、稳健性、性能与局限。
+
+### 界面截图
+
+左：真实浏览器中的首页与参数区；右：分析运行中。
+
+<p>
+  <img src="docs/images/app_home.png" width="47%" alt="RoadPulse 首页：左侧设置来源与置信度，右侧为样例道路的 ROI、有向计数线预览和功能说明">
+  <img src="docs/images/app_running.png" width="51%" alt="RoadPulse 运行中界面：显示正在分析视频与已处理 61 帧进度">
+</p>
+
+![结果总览：标注视频、分向统计与本次运行信息](docs/images/app_charts.png)
+
+![事件明细表：4 条越线事件的时间、帧序号、轨迹 ID、车型、计数线与方向](docs/images/app_events.png)
+
+## 快速开始
+
+### 1. 环境要求
+
+- 实测环境：Windows 11、Python 3.12.15、FFmpeg 9.1、NVIDIA GeForce RTX 4060 Laptop GPU（8 GB）、CUDA 13.0 版 PyTorch 2.14.1。
+- 也支持 CPU 推理；本次 CPU 端到端处理约 11.7 FPS，GPU 约 31–37 FPS（受运行波动影响）。无 NVIDIA 显卡时安装对应平台的 CPU 版 PyTorch 即可。
+- FFmpeg 须在 `PATH` 中（标注视频用 libx264 编码），首次获取权重需要网络；准备好权重后可离线运行。
+
+### 2. 安装
+
+在仓库根目录执行（PowerShell 示例，`py -3.12` 可换成你的 Python 3.12 解释器）：
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+# 可选：NVIDIA GPU。本机实测为 cu130 版本；如驱动/CUDA 不同，请按 PyTorch 官方选择页调整。
+.\.venv\Scripts\python.exe -m pip install torch==2.14.1+cu130 torchvision==0.29.1+cu130 --index-url https://download.pytorch.org/whl/cu130
+
+# 安装当前仓库中的 Ultralytics 基线（可编辑模式），再安装 RoadPulse 应用层依赖
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
 ```
 
-For alternative installation methods, including [Conda](https://anaconda.org/conda-forge/ultralytics), [Docker](https://hub.docker.com/r/ultralytics/ultralytics), and building from source via Git, please consult the [Quickstart Guide](https://docs.ultralytics.com/quickstart).
+本次安装由 `uv` 完成，`pip` 命令为等价的标准安装方式。`requirements-app.txt` 固定了 `streamlit==1.68.0` 与跟踪所需 `lap==0.5.14`。开发与测试工具见 `requirements-dev.txt`。
 
-[![Conda Version](https://img.shields.io/conda/vn/conda-forge/ultralytics?logo=condaforge)](https://anaconda.org/conda-forge/ultralytics) [![Docker Image Version](https://img.shields.io/docker/v/ultralytics/ultralytics?sort=semver&logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics) [![Ultralytics Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/ultralytics?logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics)
+### 3. 模型权重
 
-</details>
+默认权重是官方 `yolo26s.pt`（YOLO26s，COCO 80 类检测），**不提交到 Git**。通常第一次运行时 Ultralytics 会自动下载到 `models/yolo26s.pt`。本次本机内置下载器遇到证书链校验错误，改用官方 Hugging Face 镜像下载并核对了 SHA-256。若你也遇到下载问题：
 
-<details open>
-<summary>Usage</summary>
-
-### CLI
-
-You can use Ultralytics YOLO directly from the Command Line Interface (CLI) with the `yolo` command:
-
-```bash
-# Predict using a pretrained YOLO model (e.g., YOLO26n) on an image
-yolo predict model=yolo26n.pt source='https://ultralytics.com/images/bus.jpg'
+```powershell
+curl.exe -L --fail -o models/yolo26s.pt https://huggingface.co/Ultralytics/YOLO26/resolve/main/yolo26s.pt
+(Get-FileHash models/yolo26s.pt -Algorithm SHA256).Hash.ToLower()
+# 应为 646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b
 ```
 
-The `yolo` command supports various tasks and modes, accepting additional arguments like `imgsz=640`. Explore the YOLO [CLI Docs](https://docs.ultralytics.com/usage/cli) for more examples.
+更多说明与官方 GitHub 地址见 [`models/README.md`](models/README.md)。
 
-### Python
+### 4. 启动应用
 
-Ultralytics YOLO can also be integrated directly into your Python projects. It accepts the same [configuration arguments](https://docs.ultralytics.com/usage/cfg) as the CLI:
-
-```python
-from ultralytics import YOLO
-
-# Load a pretrained YOLO26n model
-model = YOLO("yolo26n.pt")
-
-# Train the model on the COCO8 dataset for 100 epochs
-train_results = model.train(
-    data="coco8.yaml",  # Path to dataset configuration file
-    epochs=100,  # Number of training epochs
-    imgsz=640,  # Image size for training
-    device="cpu",  # Device to run on (e.g., 'cpu', 0, [0,1,2,3])
-)
-
-# Evaluate the model's performance on the validation set
-metrics = model.val()
-
-# Perform object detection on an image
-results = model("path/to/image.jpg")  # Predict on an image
-results[0].show()  # Display results
-
-# Export the model to ONNX format for deployment
-path = model.export(format="onnx")  # Returns the path to the exported model
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Discover more examples in the YOLO [Python Docs](https://docs.ultralytics.com/usage/python).
+浏览器默认打开 `http://localhost:8501`。左侧已选“内置样例”和默认配置；点击“开始分析”，约十余秒后即可看到结果。可点击侧栏左上角双箭头收起设置区，获得全宽结果视图。处理过程在本机完成，上传的视频不会发送到云端。
 
-</details>
+![RoadPulse 真实运行进度](docs/images/app_running.png)
 
-## ✨ Models
+## 命令行运行
 
-> **[YOLO27 — Coming Soon](https://docs.ultralytics.com/models/yolo27):** Preview the upcoming family, currently undergoing final R&D. Models are not yet available, and no launch date is set.
+无需启动界面，也可以完整复现本次结果（在仓库根目录执行）：
 
-Ultralytics supports a wide range of YOLO models, from early versions like [YOLOv3](https://docs.ultralytics.com/models/yolov3) to the latest [YOLO26](https://docs.ultralytics.com/models/yolo26). The tables below showcase YOLO26 models for every supported task: [Detection](https://docs.ultralytics.com/tasks/detect) and [Segmentation](https://docs.ultralytics.com/tasks/segment) models are pretrained on [COCO](https://docs.ultralytics.com/datasets/detect/coco), [Semantic Segmentation](https://docs.ultralytics.com/tasks/semantic) models on [Cityscapes](https://docs.ultralytics.com/datasets/semantic/cityscapes), [Depth Estimation](https://docs.ultralytics.com/tasks/depth) models on a broad multi-dataset mix (evaluated on [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html)), [Classification](https://docs.ultralytics.com/tasks/classify) models on [ImageNet](https://docs.ultralytics.com/datasets/classify/imagenet), [Pose Estimation](https://docs.ultralytics.com/tasks/pose) models on [COCO-Pose](https://docs.ultralytics.com/datasets/pose/coco), and [OBB](https://docs.ultralytics.com/tasks/obb) models on [DOTAv1](https://docs.ultralytics.com/datasets/obb/dota-v2#dota-v10). [Tracking](https://docs.ultralytics.com/modes/track) mode is compatible with Detection, Segmentation, Pose, and OBB models. The listed [pretrained models](https://docs.ultralytics.com/models) download automatically from the latest Ultralytics [release](https://github.com/ultralytics/assets/releases) on first use.
+```powershell
+.\.venv\Scripts\python.exe -m roadpulse analyze `
+  --source sample_data/car-detection.mp4 `
+  --config roadpulse/configs/car_detection_demo.json `
+  --model models/yolo26s.pt `
+  --output runs/demo
+```
 
-<a href="https://docs.ultralytics.com/tasks" target="_blank">
-    <img width="100%" src="https://cdn.ul.run/i/c99d914c3958d0755b5a3d7204b6f24a.avif" alt="Ultralytics YOLO supported tasks">
-</a>
-<br>
-<br>
+实测输出（关键部分）：
 
-Latency is the average time per image. The ± value shows how much it varies between runs (one standard deviation, 1σ). We timed single images after warmup on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an RTX PRO 6000 (TensorRT 11.5 FP16), excluding preprocessing and external postprocessing such as NMS.
+```text
+RoadPulse 分析完成
+  视频：car-detection.mp4  768×432  12.500 FPS  30.16 秒
+  设备：cuda:0    处理耗时：12.00 秒    吞吐：31.42 FPS
+  过线事件：4    轨迹 ID 数：4
+  [L1] 中心断面：向下 2  |  向上 2  |  合计 4
+```
 
-<details open><summary>Detection (COCO)</summary>
+`runs/demo/` 中生成四个文件，结构与提交的 [`demo/demo_run/`](demo/demo_run) 一致：
 
-Explore the [Detection Docs](https://docs.ultralytics.com/tasks/detect) for usage examples. These models are trained on the [COCO dataset](https://cocodataset.org/), featuring 80 object classes.
+| 文件 | 内容 |
+| --- | --- |
+| `annotated.mp4` | 1032×432、12.5 FPS、30.16 秒、H.264/yuv420p；左侧是原视频与检测/几何标注，右侧是独立实时计数侧栏 |
+| `events.csv` | 逐事件明细：事件序号、帧序号、时间戳、轨迹 ID、车型、计数线、方向（含中文方向标签）及关联 ROI |
+| `summary.csv` | 长表：每条线 × 每个方向 × 每个配置类别，含零计数行；便于透视表或后续处理 |
+| `summary.json` | 可追溯报告：计数、时间分桶、参数、类别、配置、输入视频 SHA-256、模型权重 SHA-256、软件版本与实测吞吐 |
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | mAP<sup>val</sup><sub>50-95</sub><br>(e2e) | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------------ | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | 40.1                                       | 5.49 ± 0.03                    | 0.447 ± 0.001                  | 2.4                      | 5.5                     |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 47.8                                       | 15.83 ± 0.06                   | 0.592 ± 0.001                  | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 52.5                                       | 47.82 ± 0.11                   | 0.924 ± 0.009                  | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 54.4                                       | 59.54 ± 0.17                   | 1.251 ± 0.012                  | 24.8                     | 86.8                    |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | 57.5                              | 56.9                                       | 125.82 ± 0.19                  | 1.859 ± 0.022                  | 55.7                     | 194.4                   |
+命令行常用参数：`--conf 0.25`、`--iou 0.45`、`--imgsz 640`、`--tracker bytetrack.yaml`、`--device auto|cpu|cuda:0`、`--no-agnostic-nms`（默认开启跨类别 NMS 去重，避免同一目标因车型分类抖动被重复计为两辆车）、`--bucket-seconds 5`。查看全部参数：
 
-- **mAP<sup>val</sup>** values refer to single-model single-scale performance on the [COCO val2017](https://cocodataset.org/) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo detect val data=coco.yaml device=0`. Add `nms=False` to reproduce the e2e column.
+```powershell
+.\.venv\Scripts\python.exe -m roadpulse analyze --help
+```
 
-</details>
+## 场景配置
 
-<details><summary>Segmentation (COCO)</summary>
+主演示配置在 [`roadpulse/configs/car_detection_demo.json`](roadpulse/configs/car_detection_demo.json)：
 
-Refer to the [Segmentation Docs](https://docs.ultralytics.com/tasks/segment) for usage examples. These models are trained on [COCO-Seg](https://docs.ultralytics.com/datasets/segment/coco), including 80 classes.
+```json
+{
+  "schema_version": 1,
+  "name": "双向车流中心断面监测",
+  "anchor": "bottom_center",
+  "count_classes": ["car", "truck", "bus", "motorcycle"],
+  "zones": [
+    {"id": "road_all", "name": "道路监测区域",
+     "points": [[0.02, 0.02], [0.98, 0.02], [0.98, 0.98], [0.02, 0.98]]}
+  ],
+  "lines": [
+    {"id": "L1", "name": "中心断面",
+     "start": [0.06, 0.5], "end": [0.94, 0.5],
+     "positive_label": "向下", "negative_label": "向上",
+     "zone_ids": ["road_all"]}
+  ]
+}
+```
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | mAP<sup>box</sup><sub>50-95</sub> | mAP<sup>mask</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | --------------------------------- | ---------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-seg) | 640                         | 40.6                              | 34.3                               | 8.92 ± 0.24                    | 0.506 ± 0.001                  | 2.7                      | 9.3                     |
-| [YOLO26s-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-seg) | 640                         | 48.2                              | 40.4                               | 26.06 ± 0.16                   | 0.669 ± 0.001                  | 10.4                     | 34.5                    |
-| [YOLO26m-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-seg) | 640                         | 53.1                              | 44.3                               | 81.33 ± 0.10                   | 1.170 ± 0.023                  | 23.6                     | 121.7                   |
-| [YOLO26l-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-seg) | 640                         | 55.2                              | 45.9                               | 92.02 ± 0.36                   | 1.511 ± 0.014                  | 28.0                     | 140.1                   |
-| [YOLO26x-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-seg) | 640                         | 57.2                              | 47.3                               | 197.15 ± 0.39                  | 2.274 ± 0.030                  | 62.8                     | 314.0                   |
+规则：
 
-- **mAP<sup>val</sup>** values are for single-model single-scale on the [COCO val2017](https://cocodataset.org/) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo segment val data=coco.yaml device=0`
+1. **坐标归一化**：所有点为 `[x, y]`，取值 0–1，相对原始视频宽高；换分辨率不需要改配置。
+2. **有向线与正向**：`start → end` 定义直线方向。像素坐标中 y 向下，正侧是向量 `(-dy, dx)` 所指一侧；锚点从负侧变到正侧记 `positive`，反之记 `negative`。左到右的水平线，正向就是向下。标注视频与首页预览中的黄色箭头指向正向。
+3. **锚点**：`bottom_center` 取检测框底边中点，`center` 取框中心；默认前者更接近地面接触点。
+4. **区域过滤**：一条线的 `zone_ids` 为空时全画面有效；否则轨迹线段与计数线的交点须位于列出的任一多边形内（边界算在内）。区域可任意配置多个，支持凹多边形。
+5. **多线与类别**：每条线独立计数；类别名称必须出现在加载模型 `names` 中。默认模型为 COCO 预训练，不是交通专用检测器，车型误判和漏检限制见报告。
 
-</details>
+界面左栏“场景配置 · 区域与计数线”可直接编辑 JSON，恢复默认按钮可一键还原。上传自己的视频时，请根据镜头角度重新设定线和 ROI，否则默认线只表示画面中部的通用断面，计数仅具演示意义。
 
-<details><summary>Semantic Segmentation (Cityscapes)</summary>
+## 项目结构
 
-See the [Semantic Segmentation Docs](https://docs.ultralytics.com/tasks/semantic) for usage examples. These models are trained on [Cityscapes](https://docs.ultralytics.com/datasets/semantic/cityscapes), including 19 classes.
+```text
+RoadPulse/
+├── app.py                         # 中文 Streamlit 应用入口
+├── roadpulse/                     # 自研应用层（本项目新增）
+│   ├── cli.py / __main__.py       # 命令行入口
+│   ├── config.py                  # 场景配置 dataclass 与校验
+│   ├── geometry.py                # 符号侧、有限线段交点、点在多边形
+│   ├── counter.py                 # 轨迹观测、ROI 过滤、方向去重状态机
+│   ├── drawing.py                 # PIL 标注与原视频右侧独立实时看板
+│   ├── reporting.py               # 事件 CSV、汇总、JSON、时间分桶
+│   ├── pipeline.py                # YOLO 跟踪 → 计数 → 标注 → 报表 全流程
+│   └── configs/                   # 样例场景配置
+├── tests/                         # 26 个 RoadPulse 自动化测试
+├── sample_data/                   # CC BY 4.0 样例及来源/许可
+├── demo/                          # 演示视频与真实运行输出
+├── docs/images/                   # 真实界面、结果帧与架构图
+├── report/                        # 可编辑 Word 与 PDF 实验报告
+├── scripts/build_architecture.py  # 报告架构图生成脚本
+├── models/README.md               # 权重官方来源、哈希与下载说明
+├── requirements-app.txt           # RoadPulse 额外运行依赖（固定版本）
+├── requirements-dev.txt           # pytest、ruff
+├── UPSTREAM_README.md             # 上游原 README 留存
+├── THIRD_PARTY_NOTICES.md         # 上游归属、AGPL 与素材说明
+├── ultralytics/                   # 保留的 Ultralytics 8.4.250 基线源码
+└── ...
+```
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | mIoU<sup>val</sup> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ------------------ | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-sem) | 1024 &times; 2048           | 78.3               | 52.33 ± 0.13                   | 0.672 ± 0.006                  | 1.6                      | 23.8                    |
-| [YOLO26s-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-sem) | 1024 &times; 2048           | 80.8               | 112.10 ± 0.16                  | 1.041 ± 0.014                  | 6.5                      | 91.0                    |
-| [YOLO26m-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-sem) | 1024 &times; 2048           | 82.0               | 267.82 ± 0.61                  | 1.929 ± 0.020                  | 14.3                     | 305.5                   |
-| [YOLO26l-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-sem) | 1024 &times; 2048           | 82.9               | 332.82 ± 0.60                  | 2.567 ± 0.003                  | 17.8                     | 388.2                   |
-| [YOLO26x-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-sem) | 1024 &times; 2048           | 83.6               | 695.97 ± 1.52                  | 5.004 ± 0.073                  | 40.1                     | 866.9                   |
+上游的 `ultralytics/`、`docs/`、`examples/`、`tests/` 等源码/文档目录均保留；为安全与清晰起见，课程仓库移除了上游 `.github/` 自动化工作流（避免在自己的仓库误触发上游发布流程），并用本 README 作为项目入口，原 README 另存为 `UPSTREAM_README.md`。本次扩展未修改上游检测/训练核心代码。
 
-- **mIoU<sup>val</sup>** values are for single-model single-scale on the [Cityscapes](https://www.cityscapes-dataset.com/) validation set. <br>Reproduce with `yolo semantic val data=cityscapes.yaml device=0 imgsz=2048`
+## 测试与质量检查
 
-</details>
+```powershell
+$env:YOLO_CONFIG_DIR = "$PWD\runs\ultralytics_config"
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q tests/test_geometry.py tests/test_counter.py tests/test_config_reporting.py --basetemp runs/pytest_tmp
+.\.venv\Scripts\ruff.exe check app.py roadpulse tests/test_geometry.py tests/test_counter.py tests/test_config_reporting.py --select E,F,I,W
+```
 
-<details><summary>Depth Estimation (NYU Depth V2)</summary>
+实测：**26 passed**，检查范围包括：
 
-See the [Depth Estimation Docs](https://docs.ultralytics.com/tasks/depth) for usage examples. These models are pretrained on a broad multi-dataset mix and evaluated on the [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) Eigen test split, predicting per-pixel depth in meters.
+- 符号侧方向、边界/凹多边形、线段交点参数、有限线外不计数、沿线上移动不计数；
+- 同向去重、回穿反向、不同轨迹/类别独立、ROI 交点过滤、缺帧历史重置、多线独立；
+- JSON 正常往返与 BOM、非法坐标/不存在 ROI/重复 ID/零面积/重合端点/空类别报错；
+- 汇总零填充、非空末尾时间桶保留、空尾桶裁剪、CSV 编码与行数。
 
-| Model                                                                              | size<br><sup>(pixels)</sup> | δ<sup>NYU</sup><sub>1</sub> | abs_rel<sup>NYU</sup> | rmse<sup>NYU</sup> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------------------- | --------------------------- | --------------------------- | --------------------- | ------------------ | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-depth) | 768                         | 0.882                       | 0.109                 | 0.414              | 31.70 ± 0.07                   | 0.589 ± 0.001                  | 6.3                      | 46.9                    |
-| [YOLO26s-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-depth) | 768                         | 0.896                       | 0.104                 | 0.399              | 45.31 ± 1.42                   | 0.713 ± 0.001                  | 13.2                     | 68.0                    |
-| [YOLO26m-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-depth) | 768                         | 0.921                       | 0.089                 | 0.364              | 91.81 ± 0.14                   | 0.987 ± 0.001                  | 23.3                     | 130.4                   |
-| [YOLO26l-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-depth) | 768                         | 0.930                       | 0.083                 | 0.351              | 107.12 ± 0.29                  | 1.348 ± 0.019                  | 27.7                     | 157.0                   |
-| [YOLO26x-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-depth) | 768                         | 0.933                       | 0.080                 | 0.344              | 199.62 ± 0.88                  | 2.165 ± 0.003                  | 57.0                     | 301.7                   |
+真实视频端到端验证：上游官方 `yolo predict` 基线在本机运行成功；RoadPulse 在完整 377 帧上处理成功，计数与逐帧人工观察一致；Streamlit Agent API 与实际 Edge 浏览器均完整跑通“点击开始分析 → 完成 → 切换事件明细”。详见报告。
 
-- **δ<sup>NYU</sup><sub>1</sub>** is the fraction of pixels where the predicted depth is within a factor of 1.25 of the ground truth, on the NYU Depth V2 Eigen test split (654 images) with multi-scale + horizontal-flip TTA and log-least-squares alignment.
-- Single-scale accuracy without TTA is reproducible with `yolo depth val model=yolo26n-depth.pt data=nyu-depth.yaml imgsz=768 device=0` (substitute `model=` for each size), which uses median (scale-only) alignment and scores lower: δ<sub>1</sub> 0.783 (n), 0.793 (s), 0.840 (m), 0.853 (l), 0.860 (x).
-- **abs_rel** is the mean absolute relative error between predicted and ground-truth depth values.
-- **rmse** is the root mean squared error in meters.
+## 实验结论与局限
 
-- **params** and **FLOPs** are measured at 768×768, the training resolution of the released weights.
+- 默认样例上 4 辆车、4 次过线，向下/向上各 2；置信度 0.10–0.65 的 7 档扫描均保持同样 4 个事件与相同事件帧，0.80 才少计一车。
+- 为什么默认用 YOLO26s 而不是更小的 YOLO26n：同条件诊断中，YOLO26n 在 377 帧中仅 33 帧有目标框，YOLO26s 有 125 帧；最终 YOLO26s 四辆车全部检出并正确计数，YOLO26n 初版只计到 1 次。模型选择由实验而非预设决定。
+- 同视频右半 ROI（`x ≥ 0.35`）对照只保留 2 次向上事件；双断面配置在两条线各计 4 次、总事件 8，而轨迹 ID 仍为 4，验证 ROI 过滤和多线独立计数符合设计，也说明跨线事件不可当唯一车辆数。
+- GPU 端到端约 12.00 秒（31.42 FPS），CPU 32.17 秒（11.72 FPS），计数结果一致；具体时间受预热/负载影响。
+- **局限**：只有一段主样例并靠人工核对，不是带标注真值的系统精度评测；默认权重为 COCO 预训练，对俯拍/遮挡/小目标/特种车型可能误检或漏检；只按轨迹 ID 去重，若跟踪器 ID 切换会重复计数；锚点越线不能反映变道、压线停留或速度；无训练/微调、无生产级多路视频/实时流/权限管理；AGPL-3.0 对再分发有源码提供等要求，商用前应自行评估。未来可加入交通专用数据微调、Re-ID 去重、多目标标定测速、校准集与置信区间、边缘部署等。
 
-</details>
+## 许可与致谢
 
-<details><summary>Classification (ImageNet)</summary>
-
-Consult the [Classification Docs](https://docs.ultralytics.com/tasks/classify) for usage examples. These models are trained on [ImageNet](https://docs.ultralytics.com/datasets/classify/imagenet), covering 1000 classes.
-
-| Model                                                                          | size<br><sup>(pixels)</sup> | acc<br><sup>top1</sup> | acc<br><sup>top5</sup> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B) at 224</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ---------------------- | ---------------------- | ------------------------------ | ------------------------------ | ------------------------ | ------------------------------ |
-| [YOLO26n-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-cls) | 224                         | 71.4                   | 90.1                   | 0.53 ± 0.01                    | 0.166 ± 0.000                  | 2.8                      | 0.4                            |
-| [YOLO26s-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-cls) | 224                         | 76.0                   | 92.9                   | 1.21 ± 0.05                    | 0.197 ± 0.001                  | 6.7                      | 1.5                            |
-| [YOLO26m-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-cls) | 224                         | 78.1                   | 94.2                   | 3.15 ± 0.01                    | 0.265 ± 0.000                  | 11.6                     | 4.8                            |
-| [YOLO26l-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-cls) | 224                         | 79.0                   | 94.6                   | 4.46 ± 0.13                    | 0.400 ± 0.001                  | 14.1                     | 6.0                            |
-| [YOLO26x-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-cls) | 224                         | 79.9                   | 95.0                   | 9.52 ± 0.02                    | 0.504 ± 0.001                  | 29.6                     | 13.5                           |
-
-- **acc** values represent model accuracy on the [ImageNet](https://www.image-net.org/) dataset validation set. <br>Reproduce with `yolo classify val data=path/to/ImageNet device=0`
-
-</details>
-
-<details><summary>Pose (COCO)</summary>
-
-See the [Pose Estimation Docs](https://docs.ultralytics.com/tasks/pose) for usage examples. These models are trained on [COCO-Pose](https://docs.ultralytics.com/datasets/pose/coco), focusing on the 'person' class.
-
-| Model                                                                            | size<br><sup>(pixels)</sup> | mAP<sup>pose</sup><sub>50-95</sub> | mAP<sup>pose</sup><sub>50</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------------------------------------------------------------------------------- | --------------------------- | ---------------------------------- | ------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-pose) | 640                         | 56.9                               | 83.1                            | 7.16 ± 0.23                    | 0.448 ± 0.001                  | 2.9                      | 7.6                     |
-| [YOLO26s-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-pose) | 640                         | 62.9                               | 86.7                            | 17.67 ± 0.11                   | 0.591 ± 0.004                  | 10.4                     | 24.1                    |
-| [YOLO26m-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-pose) | 640                         | 68.8                               | 89.6                            | 48.92 ± 1.66                   | 0.964 ± 0.007                  | 21.5                     | 73.3                    |
-| [YOLO26l-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-pose) | 640                         | 70.3                               | 90.6                            | 61.87 ± 0.16                   | 1.298 ± 0.002                  | 25.9                     | 91.7                    |
-| [YOLO26x-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-pose) | 640                         | 71.7                               | 91.0                            | 129.20 ± 0.75                  | 1.926 ± 0.015                  | 57.6                     | 202.3                   |
-
-- **mAP<sup>val</sup>** values are for single-model single-scale on the [COCO Keypoints val2017](https://docs.ultralytics.com/datasets/pose/coco) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo pose val data=coco-pose.yaml device=0`
-
-</details>
-
-<details><summary>Oriented Bounding Boxes (DOTAv1)</summary>
-
-Check the [OBB Docs](https://docs.ultralytics.com/tasks/obb) for usage examples. These models are trained on [DOTAv1](https://docs.ultralytics.com/datasets/obb/dota-v2#dota-v10), including 15 classes.
-
-| Model                                                                          | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | mAP<sup>val</sup><sub>50</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
-| [YOLO26n-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-obb) | 1024                        | 34.6                              | 57.2                           | 14.58 ± 0.03                   | 0.549 ± 0.003                  | 2.4                      | 14.8                    |
-| [YOLO26s-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-obb) | 1024                        | 38.3                              | 61.5                           | 50.11 ± 0.15                   | 0.884 ± 0.009                  | 9.8                      | 56.7                    |
-| [YOLO26m-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-obb) | 1024                        | 40.8                              | 65.1                           | 141.56 ± 0.25                  | 1.498 ± 0.002                  | 21.2                     | 184.9                   |
-| [YOLO26l-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-obb) | 1024                        | 41.4                              | 65.3                           | 172.68 ± 0.21                  | 2.014 ± 0.029                  | 25.6                     | 232.4                   |
-| [YOLO26x-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-obb) | 1024                        | 42.7                              | 67.2                           | 370.94 ± 0.96                  | 3.397 ± 0.003                  | 57.6                     | 520.1                   |
-
-- **mAP** uses the 458 original DOTAv1 validation images at a single scale of 1024 px with default NMS. These scores are not directly comparable to multiscale test results.
-
-</details>
-
-## 🧩 Integrations
-
-Track training metrics and compare runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). See [all integrations](https://docs.ultralytics.com/integrations) for dataset labeling with [Roboflow](https://docs.ultralytics.com/integrations/roboflow) and deployment with [Intel OpenVINO](https://docs.ultralytics.com/integrations/openvino).
-
-<a href="https://platform.ultralytics.com" target="_blank">
-    <img width="100%" src="https://github.com/ultralytics/assets/raw/main/yolov8/banner-integrations.png" alt="Ultralytics active learning integrations">
-</a>
-
-## 🤝 Contribute
-
-We thrive on community collaboration! Ultralytics YOLO wouldn't be the SOTA framework it is without contributions from developers like you. Please see our [Contributing Guide](https://docs.ultralytics.com/help/contributing) to get started. We also welcome your feedback—share your experience by completing our [Survey](https://www.ultralytics.com/survey?utm_source=github&utm_medium=social&utm_campaign=Survey). A huge **Thank You** 🙏 to everyone who contributes!
-
-<!-- SVG image from https://opencollective.com/ultralytics/contributors.svg?width=1280 -->
-
-[![Ultralytics open-source contributors](https://raw.githubusercontent.com/ultralytics/assets/main/im/image-contributors.png)](https://github.com/ultralytics/ultralytics/graphs/contributors)
-
-We look forward to your contributions to help make the Ultralytics ecosystem even better!
-
-## 📜 License
-
-Ultralytics offers two licensing options to suit different needs:
-
-- **AGPL-3.0 License**: This [OSI-approved](https://opensource.org/license/agpl-3.0) open-source license is perfect for students, researchers, and enthusiasts. It encourages open collaboration and knowledge sharing. See the [LICENSE](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) file for full details.
-- **Ultralytics Enterprise License**: For development and production use, this license enables seamless integration of Ultralytics software and AI models into business products and services, including internal tools, automated workflows, and production deployments, bypassing the open-source requirements of AGPL-3.0. To get started, please contact us via [Ultralytics Licensing](https://www.ultralytics.com/license).
-
-## 📞 Contact
-
-For bug reports and feature requests related to Ultralytics software, please visit [GitHub Issues](https://github.com/ultralytics/ultralytics/issues). For questions, discussions, and community support, join our active communities on [Discord](https://discord.com/invite/ultralytics), [Reddit](https://www.reddit.com/r/ultralytics/), and the [Ultralytics Community Forums](https://community.ultralytics.com). We're here to help with all things Ultralytics!
-
-<br>
-<div align="center">
-  <a href="https://github.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-github.png" width="3%" alt="Ultralytics GitHub"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.linkedin.com/company/ultralytics/"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-linkedin.png" width="3%" alt="Ultralytics LinkedIn"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://twitter.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-twitter.png" width="3%" alt="Ultralytics Twitter"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.youtube.com/ultralytics?sub_confirmation=1"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-youtube.png" width="3%" alt="Ultralytics YouTube"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.tiktok.com/@ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-tiktok.png" width="3%" alt="Ultralytics TikTok"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://ultralytics.com/bilibili"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-bilibili.png" width="3%" alt="Ultralytics BiliBili"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://discord.com/invite/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-discord.png" width="3%" alt="Ultralytics Discord"></a>
-</div>
+- **代码与模型**：RoadPulse 以 Ultralytics YOLO（AGPL-3.0）为基线，自己的应用层同样按 AGPL-3.0 分发。仓库根目录 [`LICENSE`](LICENSE) 为上游原许可；详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- **样例视频**：Intel IoT DevKit Sample Videos，CC BY 4.0，署名、固定 commit 与 SHA-256 见 [`sample_data/PROVENANCE.md`](sample_data/PROVENANCE.md)；标注派生画面保留相同署名许可。
+- 感谢开源社区提供的 Ultralytics、PyTorch、OpenCV、Pillow、Streamlit 与 FFmpeg 等工具。本项目为课程学习和研究演示用途。

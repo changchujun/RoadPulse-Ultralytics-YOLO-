@@ -1,0 +1,4 @@
+# Runtime dependencies added by RoadPulse on top of Ultralytics' base requirements.
+# Install after the editable Ultralytics checkout: pip install -e .
+streamlit==1.68.0
+lap==0.5.14

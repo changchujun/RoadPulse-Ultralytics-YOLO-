@@ -1,0 +1,9 @@
+﻿line_id,line_name,direction,direction_label,class_name,count
+L1,中心断面,positive,向下,car,2
+L1,中心断面,positive,向下,truck,0
+L1,中心断面,positive,向下,bus,0
+L1,中心断面,positive,向下,motorcycle,0
+L1,中心断面,negative,向上,car,2
+L1,中心断面,negative,向上,truck,0
+L1,中心断面,negative,向上,bus,0
+L1,中心断面,negative,向上,motorcycle,0

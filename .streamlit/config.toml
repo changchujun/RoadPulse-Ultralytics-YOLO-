@@ -1,0 +1,77 @@
+# RoadPulse's locked light theme. Colors and spacing live here (not injected CSS).
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F7FAF9"
+secondaryBackgroundColor = "#EAF2EF"
+codeBackgroundColor = "#EDF3F1"
+textColor = "#102A2A"
+linkColor = "#0F766E"
+borderColor = "#C9DAD4"
+codeTextColor = "#173D3A"
+greenColor = "#166534"
+redColor = "#B42318"
+yellowColor = "#92400E"
+orangeColor = "#B45309"
+blueColor = "#1D4ED8"
+violetColor = "#6D28D9"
+grayColor = "#475569"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "0.625rem"
+buttonRadius = "0.625rem"
+font = "'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+headingFont = "'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+codeFont = "'Cascadia Code', Consolas, monospace"
+baseFontSize = 15
+baseFontWeight = 400
+codeFontSize = "0.875rem"
+headingFontSizes = ["30px", "23px", "19px", "16px", "14px", "12px"]
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 700
+linkUnderline = false
+paddingTop = "0.75rem"
+paddingBottom = "2.5rem"
+chartCategoricalColors = [
+    "#0F766E",
+    "#D97706",
+    "#2563EB",
+    "#BE185D",
+    "#4D7C0F",
+    "#7C3AED",
+    "#0369A1",
+    "#57534E",
+]
+chartSequentialColors = [
+    "#E6FFFA",
+    "#CCFBF1",
+    "#99F6E4",
+    "#5EEAD4",
+    "#2DD4BF",
+    "#14B8A6",
+    "#0D9488",
+    "#0F766E",
+    "#115E59",
+    "#134E4A",
+]
+dataframeBorderColor = "#C9DAD4"
+dataframeHeaderBackgroundColor = "#DCEBE6"
+dataframeHeaderTextColor = "#102A2A"
+
+[theme.sidebar]
+backgroundColor = "#EEF5F2"
+secondaryBackgroundColor = "#E2EEEA"
+codeBackgroundColor = "#DCEBE6"
+textColor = "#102A2A"
+borderColor = "#C9DAD4"
+primaryColor = "#0F766E"
+linkColor = "#0F766E"
+paddingTop = "1.25rem"
+paddingBottom = "1.5rem"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

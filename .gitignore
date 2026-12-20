@@ -208,3 +208,17 @@ results.csv
 fuzz-sources/
 fuzz-datasets/
 fuzz-models/
+
+# RoadPulse deliverables: explicitly keep reviewed coursework media despite the upstream ignores above
+!/sample_data/car-detection.mp4
+!/sample_data/person-bicycle-car-detection.mp4
+!/demo/*.mp4
+!/demo/*.gif
+!/demo/**/*.mp4
+!/demo/**/*.png
+!/docs/images/*.png
+!/docs/images/*.gif
+
+# RoadPulse local runtime state
+/ultralytics/settings.json
+/pytest-of-*/

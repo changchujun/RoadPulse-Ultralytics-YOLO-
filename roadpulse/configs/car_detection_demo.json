@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "双向车流中心断面监测",
+  "description": "Intel car-detection 样例（俯拍道路）的演示配置。区域与坐标均按画面宽高归一化到 0–1。",
+  "anchor": "bottom_center",
+  "count_classes": ["car", "truck", "bus", "motorcycle"],
+  "zones": [
+    {
+      "id": "road_all",
+      "name": "道路监测区域",
+      "points": [[0.02, 0.02], [0.98, 0.02], [0.98, 0.98], [0.02, 0.98]]
+    }
+  ],
+  "lines": [
+    {
+      "id": "L1",
+      "name": "中心断面",
+      "start": [0.06, 0.5],
+      "end": [0.94, 0.5],
+      "positive_label": "向下",
+      "negative_label": "向上",
+      "zone_ids": ["road_all"]
+    }
+  ]
+}
+

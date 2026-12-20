@@ -1,0 +1,5 @@
+﻿event_index,frame_index,timestamp_s,track_id,class_name,line_id,line_name,direction,direction_label,zone_ids
+1,88,7.040,4,car,L1,中心断面,negative,向上,road_all
+2,198,15.840,6,car,L1,中心断面,positive,向下,road_all
+3,221,17.680,10,car,L1,中心断面,negative,向上,road_all
+4,327,26.160,16,car,L1,中心断面,positive,向下,road_all
